@@ -1,26 +1,30 @@
 ---
-title: "Le Manuscrit de Dantzig"
-description: "Un écho européen de la Renaissance — Luth de la Renaissance"
-pdf: "/programs/originals/danzig-manuskript_fr.pdf"
-image: "/images/programs/danzig-manuskript.png"
+title: "Le Manuscrit de Danzig"
+description: "Un écho européen de la Renaissance — Luth Renaissance"
 group: "Solo"
+weight: 2
+image: "/images/programs/danzig-manuskript.png"
+pdf: "/programs/originals/danzig-manuskript_fr.pdf"
 ---
 
-{{< program_hero image="/images/programs/danzig-manuskript.png" alt="Le Manuscrit de Dantzig - Historical Lute Tablature" >}}
+{{< program_pdf_sheet
+    image="/images/programs/danzig-manuskript.png"
+    alt="Le Manuscrit de Danzig"
+    title="Le Manuscrit de Danzig"
+    subtitle="Un écho européen de la Renaissance — Musiques de la Bibliothèque d’État de Berlin"
+    ensemble="Pedro Alcàcer Doria — Luth Renaissance"
+    heading="À propos du programme"
+    footer="Le Manuscrit de Danzig - Pedro Alcàcer"
+>}}
 
-## Le Manuscrit de Dantzig
-### Un écho européen de la Renaissance — Luth de la Renaissance
+Ce programme se compose de pièces issues du Manuscrit de Danzig, une précieuse source conservée à la Bibliothèque d’État de Berlin (Staatsbibliothek zu Berlin). Son compilateur inconnu a transcrit des œuvres des répertoires polonais, français, anglais, allemand, néerlandais, italien, hongrois et espagnol, offrant un programme d’une richesse, d’une couleur et d’une beauté remarquables.
 
-**Renaissance Lute**
+Le Manuscrit de Danzig constitue une source majeure pour la musique de la Renaissance et renferme une abondance d’œuvres pour le luth. L’auteur anonyme a accompli un travail impressionnant en rassemblant des pièces issues de pays et d’époques variés, témoignant de la diversité et de la splendeur de la musique de la Renaissance et nous donnant un aperçu vivant du monde musical de son temps.
 
-{{% program_description %}}
+Toutes les pièces de ce programme sont écrites pour le luth et mettent en lumière la grande polyvalence de cet instrument. À la Renaissance, le luth était un instrument très prisé, choisi par d’innombrables compositeurs ; les œuvres présentées ici se distinguent par leur grande variété et illustrent la richesse des styles et des techniques de la musique renaissante.
 
-Ce programme est dédié à l'une des sources les plus fascinantes pour le luth de la Renaissance : le **Manuscrit de Dantzig**, conservé à la Bibliothèque d'État de Berlin. Un auteur inconnu y a compilé des trésors musicaux de Pologne, France, Angleterre, Allemagne, Pays-Bas, Italie, Hongrie et Espagne.
+Nous espérons que vous apprécierez ce programme et qu’il vous ouvrira les portes du monde riche et foisonnant de la musique de la Renaissance, à travers une sélection pensée aussi bien pour les connaisseurs que pour ceux qui découvrent ce répertoire.
 
-The repertoire includes a **Preludium** by *Nani di Milano*, **Courantes** by *Robert Ballard*, *René Saman*, *Jean Perrichon*, and *Gautier*, the **Bolouina** by *Vincenzo Bernia*, a **Sarabanda** by *Alessandro Piccinini*, a **Ballet**, a **Volte**, a **Bergamasco**, a **Galliard**, and a **Fantasia** by anonymous composers, the **Balletto de Florenza**, a **Courante del balletto**, **A lieta vita** by *G. Gastoldi*, **Fortune my Foe** by *John Dowland*, the **Courante of the prince of England** by *Robert Johnson*, a **Passamezzo and Galliard** by *Emmanuel Adrianssen*, as well as another **Fantasia**, **Mal sims**, a **Courante**, and a **Duola** by anonymous authors.
-
-{{% /program_description %}}
-
-{{< program_divider >}}
+{{< /program_pdf_sheet >}}
 
 {{< program_download pdf="/programs/originals/danzig-manuskript_fr.pdf" >}}

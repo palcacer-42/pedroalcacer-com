@@ -1,44 +1,28 @@
 ---
-title: "Bologna liutistica"
-description: "Renaissancelaute und Theorbe"
-pdf: "/programs/originals/bologna-liutistica_de.pdf"
-image: "/images/programs/bolognaliutistica.avif"
+title: "La Bologna liutistica"
+description: "Renaissancelaute und Theorbe — Musik des 16. und 17. Jahrhunderts aus der Sammlung der Musikbibliothek Bologna"
 group: "Solo"
+weight: 1
+image: "/images/programs/bolognaliutistica.avif"
+pdf: "/programs/originals/bologna-liutistica_de.pdf"
 ---
 
-{{< program_hero image="/images/programs/bolognaliutistica.avif" alt="Bologna liutistica" >}}
+{{< program_pdf_sheet
+    image="/images/programs/bolognaliutistica.avif"
+    alt="La Bologna liutistica"
+    title="La Bologna liutistica"
+    subtitle="Die Geburt einer Instrumentalsprache im Bologna des 16. und 17. Jahrhunderts — Musik aus der Sammlung der Internationalen Musikbibliothek Bologna"
+    ensemble="Pedro Alcàcer Doria — Renaissancelaute und Theorbe"
+    heading="Über das Programm"
+    footer="La Bologna liutistica - Pedro Alcàcer"
+>}}
 
-## Bologna liutistica
+La Bologna liutistica erkundet die Entstehung und Entfaltung einer eigenständigen Instrumentalsprache im 16. und 17. Jahrhundert anhand von Drucken aus dem Museo Internazionale e Biblioteca della Musica in Bologna — einer der weltweit bedeutendsten Sammlungen für Alte Musik.
 
-**Renaissancelaute und Theorbe**
+Im ersten Teil zeichnet die Renaissancelaute den Weg von der kontrapunktischen Vollkommenheit Francesco Canova da Milanos — „Il Divino“ — bis zur Virtuosität und den polyphonen Intavolierungen Giovanni Antonio Terzis nach, der Tänze, Toccaten und Vokalbearbeitungen wie Claudio Merulos sechsstimmiges In te Domine speravi miteinander verbindet.
 
-{{% program_description %}}
+Der zweite Teil ist der Theorbe gewidmet, dem Sinnbild der neuen Ästhetik des 17. Jahrhunderts. Neben der harmonischen Kühnheit und rhythmischen Kraft Giovanni Girolamo Kapsbergers — von der Arpeggiata und der Toccata prima bis zum funkelnden Canario — steht das Werk des Bologneser Meisters Alessandro Piccinini (1623), einer Schlüsselfigur des städtischen Musiklebens und Wegbereiters der Chitarrone-Literatur, zwischen Toccaten, Tänzen und großen Variationszyklen über die Alemana und Romanesca.
 
-<!-- TODO: Insert proper program explanation here -->
-
-{{% /program_description %}}
-
-{{< program_divider >}}
-
-### Programm
-
-### Laute
-
-- 3 Fantasie — Francesco Canova da Milano (Intavolatura di Lauto, Venice 1546)
-- Passacaglia — Alessandro Piccinini (Bologna 1623)
-- O dulx Roveoir / Ballo Allemano — Giovanni Antonio Terzi (Intavolatura di liuto, Venice 1593)
-
-### Theorbe / Chitarrone
-
-- Arpeggiata — Giovanni Girolamo Kapsberger (Rome 1616)
-- Toccata prima — Giovanni Girolamo Kapsberger
-- Aria di sarabanda — Giovanni Girolamo Kapsberger
-- Toccata in G minor — Alessandro Piccinini
-- Partite sopra quest'aria francese detta l'Alemana — Alessandro Piccinini
-- Toccata-corrente-gagliarda in G major — Alessandro Piccinini (Bologna 1623)
-
-{{< program_divider >}}
-
-{{< program_pdf src="/programs/originals/bologna-liutistica_de.pdf" >}}
+{{< /program_pdf_sheet >}}
 
 {{< program_download pdf="/programs/originals/bologna-liutistica_de.pdf" >}}

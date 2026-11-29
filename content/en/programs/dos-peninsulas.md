@@ -1,43 +1,28 @@
 ---
 title: "Dos peninsulas"
-description: "Renaissance Lute and Baroque Guitar"
-pdf: "/programs/originals/dos-peninsulas_en.pdf"
-image: "/images/programs/dospeninsulas.avif"
+description: "Two peninsulas across three centuries — Renaissance lute and Baroque guitar"
 group: "Solo"
+weight: 3
+image: "/images/programs/dospeninsulas.avif"
+pdf: "/programs/originals/dos-peninsulas_en.pdf"
 ---
 
-{{< program_hero image="/images/programs/dospeninsulas.avif" alt="Dos peninsulas" >}}
+{{< program_pdf_sheet
+    image="/images/programs/dospeninsulas.avif"
+    alt="Dos peninsulas"
+    title="Dos peninsulas"
+    subtitle="Two peninsulas across three centuries for two instruments — Recital for Renaissance Lute and Baroque Guitar"
+    ensemble="Pedro Alcàcer Doria — Renaissance Lute and Baroque Guitar"
+    heading="About the programme"
+    footer="Dos peninsulas - Pedro Alcàcer"
+>}}
 
-## Dos peninsulas
+Two Peninsulas across Three Centuries for Two Instruments places Italy and Spain in vivid dialogue across nearly two hundred years of plucked-string music, from the High Renaissance to the late Hispanic-American Baroque.
 
-**Renaissance Lute and Baroque Guitar**
+The eight-course Renaissance lute opens the journey with five Fantasias by Francesco Canova da Milano (Venice, 1546) and the Iberian eloquence of Alonso de Mudarra (Seville, 1546), before moving into early 17th-century Italy through Giovanni Girolamo Kapsberger’s Toccata (Rome, 1616) and the refined dances of Alessandro Piccinini (Bologna, 1623).
 
-{{% program_description %}}
+The second half welcomes the five-course Baroque guitar, capturing the vibrant exchange between Spain and the New World: from Gaspar Sanz’s landmark Instrucción (Zaragoza, 1674) to works by Santiago de Murcia preserved in manuscripts rediscovered in Guanajuato, Mexico — including the Suite in A minor, the Tarantella, and the exuberant Fandango.
 
-<!-- TODO: Insert proper program explanation here -->
-
-{{% /program_description %}}
-
-{{< program_divider >}}
-
-### Programme
-
-### Lute (Renaissance)
-
-- 5 Fantasie — Francesco Canova da Milano (Venezia 1546)
-- Fantasía / Pavana de Alexandre / Romanesca — Alonso de Mudarra (Sevilla 1546)
-- Toccata — Giovanni Girolamo Kapsperger (Rome 1616)
-
-### Baroque Guitar
-
-- Folias españolas e italianas
-- Suite in A minor
-- Preludio, Allemanda, Giga, Burlesca — Santiago de Murcia (ca. 1730)
-- Pasacalle sobre la D — Gaspar Sanz (1674)
-- Tarantella, Fandango, Canario
-
-{{< program_divider >}}
-
-{{< program_pdf src="/programs/originals/dos-peninsulas_en.pdf" >}}
+{{< /program_pdf_sheet >}}
 
 {{< program_download pdf="/programs/originals/dos-peninsulas_en.pdf" >}}

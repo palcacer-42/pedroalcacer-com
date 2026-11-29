@@ -1,26 +1,30 @@
 ---
-title: "El Manuscrito de Dánzig"
+title: "El Manuscrito de Danzig"
 description: "Un eco europeo del Renacimiento — Laúd renacentista"
-pdf: "/programs/originals/danzig-manuskript_es.pdf"
-image: "/images/programs/danzig-manuskript.png"
 group: "Solo"
+weight: 2
+image: "/images/programs/danzig-manuskript.png"
+pdf: "/programs/originals/danzig-manuskript_es.pdf"
 ---
 
-{{< program_hero image="/images/programs/danzig-manuskript.png" alt="El Manuscrito de Dánzig - Historical Lute Tablature" >}}
+{{< program_pdf_sheet
+    image="/images/programs/danzig-manuskript.png"
+    alt="El Manuscrito de Danzig"
+    title="El Manuscrito de Danzig"
+    subtitle="Un eco europeo del Renacimiento — Músicas de la Biblioteca Estatal de Berlín"
+    ensemble="Pedro Alcàcer Doria — Laúd renacentista"
+    heading="Acerca del programa"
+    footer="El Manuscrito de Danzig - Pedro Alcàcer"
+>}}
 
-## El Manuscrito de Dánzig
-### Un eco europeo del Renacimiento — Laúd renacentista
+El programa se compone de piezas procedentes del Manuscrito de Danzig, una valiosa fuente conservada en la Biblioteca Estatal de Berlín (Staatsbibliothek zu Berlin). Su autor desconocido transcribió obras de los repertorios polaco, francés, inglés, alemán, neerlandés, italiano, húngaro y español, creando un programa diverso, colorido y de gran belleza.
 
-**Renaissance Lute**
+El Manuscrito de Danzig es una fuente esencial para la música del Renacimiento y reúne una gran abundancia de piezas para laúd. El compilador anónimo realizó una labor admirable al transcribir obras de distintos países y épocas, mostrando la variedad y la belleza de la música renacentista y abriéndonos una ventana al universo musical de su tiempo.
 
-{{% program_description %}}
+Todas las piezas de este programa están escritas para laúd y ponen de relieve la enorme versatilidad de este instrumento. Durante el Renacimiento, el laúd fue un instrumento sumamente apreciado, elegido por numerosos compositores para sus obras; las piezas reunidas aquí son muy diversas entre sí y muestran los múltiples estilos y técnicas de la música renacentista.
 
-Este programa está dedicado a una de las fuentes más fascinantes para el laúd renacentista: el **Manuscrito de Dánzig**, conservado en la Biblioteca Estatal de Berlín. Un autor desconocido compiló tesoros musicales de Polonia, Francia, Inglaterra, Alemania, los Países Bajos, Italia, Hungría y España.
+Esperamos que disfruten de este programa y que les brinde una mirada al rico y variado mundo de la música del Renacimiento, a través de una selección concebida tanto para conocedores como para quienes se acercan por primera vez a este repertorio.
 
-The repertoire includes a **Preludium** by *Nani di Milano*, **Courantes** by *Robert Ballard*, *René Saman*, *Jean Perrichon*, and *Gautier*, the **Bolouina** by *Vincenzo Bernia*, a **Sarabanda** by *Alessandro Piccinini*, a **Ballet**, a **Volte**, a **Bergamasco**, a **Galliard**, and a **Fantasia** by anonymous composers, the **Balletto de Florenza**, a **Courante del balletto**, **A lieta vita** by *G. Gastoldi*, **Fortune my Foe** by *John Dowland*, the **Courante of the prince of England** by *Robert Johnson*, a **Passamezzo and Galliard** by *Emmanuel Adrianssen*, as well as another **Fantasia**, **Mal sims**, a **Courante**, and a **Duola** by anonymous authors.
-
-{{% /program_description %}}
-
-{{< program_divider >}}
+{{< /program_pdf_sheet >}}
 
 {{< program_download pdf="/programs/originals/danzig-manuskript_es.pdf" >}}

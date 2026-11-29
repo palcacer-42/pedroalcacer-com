@@ -1,26 +1,30 @@
 ---
 title: "Il Manoscritto di Danzica"
-description: "Un'eco europea del Rinascimento — Liuto rinascimentale"
-pdf: "/programs/originals/danzig-manuskript_it.pdf"
-image: "/images/programs/danzig-manuskript.png"
+description: "Un’eco europea del Rinascimento — Liuto rinascimentale"
 group: "Solo"
+weight: 2
+image: "/images/programs/danzig-manuskript.png"
+pdf: "/programs/originals/danzig-manuskript_it.pdf"
 ---
 
-{{< program_hero image="/images/programs/danzig-manuskript.png" alt="Il Manoscritto di Danzica - Historical Lute Tablature" >}}
+{{< program_pdf_sheet
+    image="/images/programs/danzig-manuskript.png"
+    alt="Il Manoscritto di Danzica"
+    title="Il Manoscritto di Danzica"
+    subtitle="Un’eco europea del Rinascimento — Musiche dalla Staatsbibliothek di Berlino"
+    ensemble="Pedro Alcàcer Doria — Liuto rinascimentale"
+    heading="In merito al programma"
+    footer="Il Manoscritto di Danzica - Pedro Alcàcer"
+>}}
 
-## Il Manoscritto di Danzica
-### Un'eco europea del Rinascimento — Liuto rinascimentale
+Il programma è composto da brani tratti dal Manoscritto di Danzica, una preziosa fonte conservata presso la Staatsbibliothek di Berlino. L’ignoto compilatore trascrisse musiche provenienti dal repertorio polacco, francese, inglese, tedesco, olandese, italiano, ungherese e spagnolo, dando vita a un programma vario, colorato e di straordinaria bellezza.
 
-**Renaissance Lute**
+Il Manoscritto di Danzica rappresenta una testimonianza fondamentale della musica rinascimentale e raccoglie una straordinaria ricchezza di brani per liuto. L’autore sconosciuto ha compiuto un lavoro ammirevole trascrivendo opere di diversi paesi ed epoche, offrendoci un vivido ritratto della varietà, della bellezza e del mondo sonoro del Rinascimento europeo.
 
-{{% program_description %}}
+Tutti i brani di questo programma sono scritti per il liuto e ne mettono in luce la grande versatilità. Nel Rinascimento il liuto era uno strumento amatissimo, scelto da innumerevoli compositori per le loro opere; i pezzi presentati si distinguono per il loro carattere estremamente vario e illustrano la pluralità di stili e tecniche dell’epoca.
 
-Questo programma è dedicato a una delle fonti più affascinanti per il liuto rinascimentale: il **Manoscritto di Danzica**, conservato presso la Biblioteca di Stato di Berlino. Un autore sconosciuto compilò tesori musicali da Polonia, Francia, Inghilterra, Germania, Paesi Bassi, Italia, Ungheria e Spagna.
+L’auspicio è che possiate apprezzare questo percorso e che esso vi offra uno sguardo sul mondo ricco e multiforme della musica rinascimentale, attraverso una selezione pensata tanto per gli appassionati conoscitori quanto per chi si avvicina per la prima volta a questo repertorio.
 
-The repertoire includes a **Preludium** by *Nani di Milano*, **Courantes** by *Robert Ballard*, *René Saman*, *Jean Perrichon*, and *Gautier*, the **Bolouina** by *Vincenzo Bernia*, a **Sarabanda** by *Alessandro Piccinini*, a **Ballet**, a **Volte**, a **Bergamasco**, a **Galliard**, and a **Fantasia** by anonymous composers, the **Balletto de Florenza**, a **Courante del balletto**, **A lieta vita** by *G. Gastoldi*, **Fortune my Foe** by *John Dowland*, the **Courante of the prince of England** by *Robert Johnson*, a **Passamezzo and Galliard** by *Emmanuel Adrianssen*, as well as another **Fantasia**, **Mal sims**, a **Courante**, and a **Duola** by anonymous authors.
-
-{{% /program_description %}}
-
-{{< program_divider >}}
+{{< /program_pdf_sheet >}}
 
 {{< program_download pdf="/programs/originals/danzig-manuskript_it.pdf" >}}

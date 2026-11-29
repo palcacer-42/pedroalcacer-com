@@ -1,43 +1,28 @@
 ---
-title: "Dos peninsulas"
-description: "Llaüt renaixentista i guitarra barroca"
-pdf: "/programs/originals/dos-peninsulas_ca.pdf"
-image: "/images/programs/dospeninsulas.avif"
+title: "Dues penínsules"
+description: "Dues penínsules en tres segles — Llaüt renaixentista i guitarra barroca"
 group: "Solo"
+weight: 3
+image: "/images/programs/dospeninsulas.avif"
+pdf: "/programs/originals/dos-peninsulas_ca.pdf"
 ---
 
-{{< program_hero image="/images/programs/dospeninsulas.avif" alt="Dos peninsulas" >}}
+{{< program_pdf_sheet
+    image="/images/programs/dospeninsulas.avif"
+    alt="Dues penínsules"
+    title="Dues penínsules"
+    subtitle="Dues penínsules en tres segles per a dos instruments — Recital de Llaüt renaixentista i Guitarra barroca"
+    ensemble="Pedro Alcàcer Doria — Llaüt renaixentista i Guitarra barroca"
+    heading="Sobre el programa"
+    footer="Dues penínsules - Pedro Alcàcer"
+>}}
 
-## Dos peninsulas
+Dues penínsules en tres segles per a dos instruments posa en diàleg Itàlia i Espanya al llarg de gairebé dos-cents anys de música per a corda polsada, des del ple Renaixement fins al Barroc tardà hispanoamericà.
 
-**Llaüt renaixentista i guitarra barroca**
+El llaüt renaixentista de vuit ordres obre el viatge amb cinc Fantasies de Francesco Canova da Milano (Venècia, 1546) i l’eloqüència ibèrica d’Alonso de Mudarra (Sevilla, 1546), per endinsar-se després en el primer segle XVII italià amb la Toccata de Giovanni Girolamo Kapsberger (Roma, 1616) i les refinades danses d’Alessandro Piccinini (Bolonya, 1623).
 
-{{% program_description %}}
+A la segona part pren el protagonisme la guitarra barroca de cinc ordres, testimoni del vibrant intercanvi entre Espanya i el Nou Món: des de la cèlebre Instrucción de Gaspar Sanz (Saragossa, 1674) fins a les pàgines de Santiago de Murcia conservades als manuscrits trobats a Guanajuato, Mèxic — entre les quals la Suite en la menor, la Tarantella i el vibrant Fandango.
 
-<!-- TODO: Insert proper program explanation here -->
-
-{{% /program_description %}}
-
-{{< program_divider >}}
-
-### Programa
-
-### Llaüt (Renaixement)
-
-- 5 Fantasie — Francesco Canova da Milano (Venezia 1546)
-- Fantasía / Pavana de Alexandre / Romanesca — Alonso de Mudarra (Sevilla 1546)
-- Toccata — Giovanni Girolamo Kapsperger (Rome 1616)
-
-### Guitarra barroca
-
-- Folias españolas e italianas
-- Suite in A minor
-- Preludio, Allemanda, Giga, Burlesca — Santiago de Murcia (ca. 1730)
-- Pasacalle sobre la D — Gaspar Sanz (1674)
-- Tarantella, Fandango, Canario
-
-{{< program_divider >}}
-
-{{< program_pdf src="/programs/originals/dos-peninsulas_ca.pdf" >}}
+{{< /program_pdf_sheet >}}
 
 {{< program_download pdf="/programs/originals/dos-peninsulas_ca.pdf" >}}

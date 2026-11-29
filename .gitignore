@@ -23,3 +23,8 @@ yarn-error.log
 .env
 .env.local
 removed_originals_for_deletion/
+
+# Python & generated PDF HTML intermediates
+__pycache__/
+*.pyc
+scripts/solo-pdfs/output/

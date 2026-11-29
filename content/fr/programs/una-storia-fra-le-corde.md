@@ -1,47 +1,28 @@
 ---
-title: "Una storia fra le corde..."
-description: "Vihuela et théorbe"
-pdf: "/programs/originals/una-storia-fra-le-corde_fr.pdf"
-image: "/images/programs/unastoria.avif"
+title: "Una storia fra le corde…"
+description: "De la Vihuela au Chitarrone — Vihuela, luth Renaissance et chitarrone"
 group: "Solo"
+weight: 6
+image: "/images/programs/unastoria.avif"
+pdf: "/programs/originals/una-storia-fra-le-corde_fr.pdf"
 ---
 
-{{< program_hero image="/images/programs/unastoria.avif" alt="Una storia fra le corde..." >}}
+{{< program_pdf_sheet
+    image="/images/programs/unastoria.avif"
+    alt="Una storia fra le corde…"
+    title="Una storia fra le corde…"
+    subtitle="De la Vihuela au Chitarrone — Jeter des ponts entre l’Espagne du XVIe siècle et la Bologne du début du XVIIe"
+    ensemble="Pedro Alcàcer Doria — Vihuela, Luth Renaissance et Chitarrone"
+    heading="À propos du programme"
+    footer="Una storia fra le corde… - Pedro Alcàcer"
+>}}
 
-## Una storia fra le corde...
+Une histoire entre les cordes — De la Vihuela au Chitarrone jette un pont entre l’Espagne du XVIe siècle et la Bologne du début du XVIIe siècle, suivant à travers trois instruments historiques l’évolution du goût, du contrepoint et de la rhétorique instrumentale.
 
-**Vihuela et théorbe**
+Le parcours s’ouvre avec la vihuela de mano et les grands maîtres de la Renaissance ibérique — Luys Milán (Valence, 1536), Luys de Narváez (Valladolid, 1538), Alonso de Mudarra (Séville, 1546) et Enríquez de Valderrábano (Valladolid, 1547) — mêlant fantaisies, danses, variations et intabulations vocales comme le célèbre Mille regretz et le Benedictus de Josquin.
 
-{{% program_description %}}
+En passant par le luth Renaissance de Giovanni Antonio Terzi (Venise, 1599, conservé à la bibliothèque de Bologne), le voyage aboutit à la sonorité majestueuse du chitarrone d’Alessandro Piccinini (Bologne, 1623), où toccatas, courantes, gaillardes et grands cycles de variations sur l’Alemana et la Romanesca marquent le passage de la Renaissance au Baroque.
 
-<!-- TODO: Insert proper program explanation here -->
-
-{{% /program_description %}}
-
-{{< program_divider >}}
-
-### Programme
-
-### Vihuela
-
-- Fantasia para desenvolver las manos — Alonso de Mudarra (Tres libros de música en cifras para Vihuela, Sevilla 1546)
-- Fantasia del quarto tono — Alonso de Mudarra
-- Mille Regez — Luis de Narváez (Los seis libros del Delfín, Valladolid 1538)
-- Pavana 4 — Luys Milán (El maestro, Valencia 1536)
-- Romanesca — Alonso de Mudarra (Tres libros de música en cifras para Vihuela, Sevilla 1546)
-- Fantasía I (4th Book) — Alonso de Mudarra
-- Benedictus — Josquin
-- Soneto lombardo — Enrriquez de Valderrábano (Silva de sirenas, Valladolid 1547)
-- Bassa de contrapunto — Luis de Narváez
-
-### Théorbe / Chitarrone
-
-- Toccata-corrente-gagliarda in G major — Alessandro Piccinini (Libro di intavolatura di Liuto et di chitarrone, Bologna 1623)
-- Toccata in G minor — Alessandro Piccinini
-- Partite sopra quest'aria francese detta l'Alemana — Alessandro Piccinini
-
-{{< program_divider >}}
-
-{{< program_pdf src="/programs/originals/una-storia-fra-le-corde_fr.pdf" >}}
+{{< /program_pdf_sheet >}}
 
 {{< program_download pdf="/programs/originals/una-storia-fra-le-corde_fr.pdf" >}}
