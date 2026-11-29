@@ -3162,3 +3162,159 @@ textarea:focus-visible {
         text-align: left;
     }
 }
+
+/* ============================================
+   PDF-Inspired Editorial Sheet (Caravelle etc.)
+   ============================================ */
+.pdf-editorial-sheet {
+    max-width: 780px;
+    margin: 1.5rem auto 2.5rem;
+    padding: 2.2rem 3.2rem 2rem;
+    background: #ffffff;
+    border: 1px solid #e4eaef;
+    border-radius: 3px;
+    box-shadow: 0 12px 36px rgba(15, 35, 52, 0.08);
+    color: #1f2429;
+}
+
+.pdf-sheet-top-rule {
+    height: 3.5px;
+    background: #2d7196;
+    width: 100%;
+    margin-bottom: 1.75rem;
+}
+
+.pdf-sheet-woodcut {
+    max-width: 540px;
+    margin: 0 auto 1.6rem;
+    padding: 7px;
+    background: #ffffff;
+    border: 1px solid #2f353b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.pdf-sheet-woodcut img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.pdf-sheet-cover {
+    text-align: center;
+    margin-bottom: 2.2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dotted #c4cdd5;
+}
+
+.pdf-sheet-title {
+    font-family: 'Helvetica Neue', 'Avenir', system-ui, -apple-system, sans-serif;
+    font-weight: 200;
+    font-size: 2.35rem;
+    letter-spacing: 0.04em;
+    color: #2c343c;
+    line-height: 1.15;
+    margin-bottom: 0.45rem;
+}
+
+.pdf-sheet-subtitle {
+    font-family: 'Helvetica Neue', 'Avenir', system-ui, -apple-system, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #242b31;
+    margin-bottom: 0.2rem;
+}
+
+.pdf-sheet-ensemble {
+    font-family: 'Helvetica Neue', 'Avenir', system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: #4a5560;
+}
+
+.pdf-sheet-content {
+    margin: 0 auto 2.2rem;
+}
+
+.post-body .pdf-editorial-sheet h2.pdf-sheet-heading,
+.pdf-sheet-heading {
+    display: inline-block;
+    font-family: 'Georgia', 'Baskerville', 'Times New Roman', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #182026;
+    text-transform: uppercase;
+    border-bottom: 1.5px solid #182026;
+    padding-bottom: 3px;
+    margin: 0 0 1.35rem 0;
+}
+
+.post-body a.download-btn,
+.post-body a.download-btn:visited,
+.post-body a.download-btn:hover {
+    color: #ffffff;
+}
+
+.pdf-editorial-sheet + .program-download .download-btn {
+    background: linear-gradient(135deg, #2d7196 0%, #1e5370 100%);
+    box-shadow: 0 6px 20px rgba(45, 113, 150, 0.28);
+}
+
+.pdf-editorial-sheet + .program-download .download-btn:hover {
+    background: linear-gradient(135deg, #1e5370 0%, #2d7196 100%);
+    box-shadow: 0 10px 28px rgba(45, 113, 150, 0.38);
+}
+
+.pdf-sheet-prose {
+    font-family: 'Georgia', 'Baskerville', 'Times New Roman', serif;
+    font-size: 1.08rem;
+    line-height: 1.78;
+    color: #1f252b;
+    text-align: justify;
+    hyphens: auto;
+}
+
+.pdf-sheet-prose p {
+    margin: 0 0 1.15rem 0;
+}
+
+.pdf-sheet-prose p:last-child {
+    margin-bottom: 0;
+}
+
+.pdf-sheet-footer {
+    margin-top: 2rem;
+}
+
+.pdf-sheet-bottom-rule {
+    height: 1px;
+    background: #2d7196;
+    width: 100%;
+    margin-bottom: 0.65rem;
+}
+
+.pdf-sheet-footer-label {
+    font-family: 'Georgia', 'Baskerville', 'Times New Roman', serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #3c434a;
+}
+
+@media (max-width: 768px) {
+    .pdf-editorial-sheet {
+        padding: 1.4rem 1.35rem 1.3rem;
+        margin: 1rem auto 2rem;
+    }
+
+    .pdf-sheet-title {
+        font-size: 1.75rem;
+    }
+
+    .pdf-sheet-prose {
+        font-size: 1rem;
+        line-height: 1.7;
+        text-align: left;
+        hyphens: none;
+    }
+}

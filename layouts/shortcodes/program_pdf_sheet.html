@@ -1,0 +1,37 @@
+{{/* Shortcode: PDF-inspired editorial sheet for programme notes */}}
+{{ $image := .Get "image" }}
+{{ $alt := .Get "alt" | default "" }}
+{{ $title := .Get "title" }}
+{{ $subtitle := .Get "subtitle" }}
+{{ $ensemble := .Get "ensemble" }}
+{{ $heading := .Get "heading" }}
+{{ $footer := .Get "footer" }}
+<div class="pdf-editorial-sheet">
+  <div class="pdf-sheet-top-rule" aria-hidden="true"></div>
+
+  {{ if $image }}
+  <figure class="pdf-sheet-woodcut">
+    <img src="{{ $image | relURL }}" alt="{{ $alt }}">
+  </figure>
+  {{ end }}
+
+  {{ if or $title $subtitle $ensemble }}
+  <header class="pdf-sheet-cover">
+    {{ with $title }}<div class="pdf-sheet-title">{{ . }}</div>{{ end }}
+    {{ with $subtitle }}<div class="pdf-sheet-subtitle">{{ . }}</div>{{ end }}
+    {{ with $ensemble }}<div class="pdf-sheet-ensemble">{{ . }}</div>{{ end }}
+  </header>
+  {{ end }}
+
+  <div class="pdf-sheet-content">
+    {{ with $heading }}<h2 class="pdf-sheet-heading">{{ . }}</h2>{{ end }}
+    <div class="pdf-sheet-prose">
+      {{ .Inner | markdownify }}
+    </div>
+  </div>
+
+  <footer class="pdf-sheet-footer">
+    <div class="pdf-sheet-bottom-rule" aria-hidden="true"></div>
+    {{ with $footer }}<div class="pdf-sheet-footer-label">{{ . }}</div>{{ end }}
+  </footer>
+</div>
