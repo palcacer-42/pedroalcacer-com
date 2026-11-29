@@ -43,3 +43,6 @@ epk_cta_text = "Zugriff auf hochauflösende Fotos, Biografien und technische Rid
 epk_cta_button = "Elektronische Pressemappe ansehen (EPK)"
 download_full_program = "Vollständiges Programm herunterladen"
 news_archive = "Frühere Nachrichten"
+previous_program = "Vorheriges Programm"
+next_program = "Nächstes Programm"
+program_navigation = "Programmnavigation"

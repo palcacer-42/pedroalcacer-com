@@ -3650,3 +3650,121 @@ textarea:focus-visible {
         hyphens: none;
     }
 }
+
+/* ============================================
+   Programme prev / next navigation
+   ============================================ */
+.program-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    max-width: 780px;
+    margin: 0 auto 2.75rem;
+    padding: 0 0.25rem;
+    font-family: 'Helvetica Neue', 'Avenir', system-ui, -apple-system, sans-serif;
+}
+
+.program-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #cfdbe3;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #2d7196;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(15, 35, 52, 0.05);
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+.program-nav-btn i {
+    font-size: 0.85rem;
+    flex: 0 0 auto;
+}
+
+.program-nav-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.program-nav-next .program-nav-text {
+    text-align: right;
+    align-items: flex-end;
+}
+
+.program-nav-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #6d7d89;
+    white-space: nowrap;
+}
+
+.program-nav-title {
+    font-family: 'Georgia', 'Baskerville', 'Times New Roman', serif;
+    font-size: 0.95rem;
+    color: #1f2429;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 15rem;
+}
+
+.program-nav-btn:hover,
+.program-nav-btn:focus-visible {
+    background: #eef6fb;
+    border-color: #2d7196;
+    box-shadow: 0 6px 18px rgba(45, 113, 150, 0.18);
+    color: #1e5370;
+    text-decoration: none;
+    outline: none;
+}
+
+.program-nav-btn.is-disabled {
+    border: 1px dashed #e0e7ec;
+    background: transparent;
+    color: #b9c6cf;
+    box-shadow: none;
+    cursor: default;
+}
+
+.program-nav-index {
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6d7d89;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.program-nav-index:hover,
+.program-nav-index:focus-visible {
+    color: #2d7196;
+    text-decoration: underline;
+}
+
+@media (max-width: 620px) {
+    .program-nav {
+        gap: 0.4rem;
+    }
+
+    .program-nav-title {
+        max-width: 7.5rem;
+        font-size: 0.85rem;
+    }
+
+    .program-nav-label {
+        font-size: 0.62rem;
+    }
+
+    .program-nav-index {
+        display: none;
+    }
+}

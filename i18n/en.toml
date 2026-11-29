@@ -43,3 +43,6 @@ epk_cta_text = "Access high-resolution photos, biographies, and technical riders
 epk_cta_button = "View Electronic Press Kit (EPK)"
 download_full_program = "Download Full Program"
 news_archive = "Previous News"
+previous_program = "Previous programme"
+next_program = "Next programme"
+program_navigation = "Programme navigation"

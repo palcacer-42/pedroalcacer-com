@@ -1,0 +1,63 @@
+{{/* Prev/next navigation between programmes of the same language.
+     Order mirrors the programmes list page: Solo (by weight) then Ensemble (by weight). */}}
+{{ $section := .CurrentSection }}
+{{ $soloRaw := where $section.Pages "Params.group" "Solo" }}
+{{ $solo := where (where $soloRaw "File.BaseFileName" "ne" "solo") "File.BaseFileName" "ne" "ensemble" }}
+{{ $ensRaw := where $section.Pages "Params.group" "Ensemble" }}
+{{ $ens := where (where $ensRaw "File.BaseFileName" "ne" "solo") "File.BaseFileName" "ne" "ensemble" }}
+{{ $ordered := slice }}
+{{ range $solo.ByWeight }}{{ $ordered = $ordered | append . }}{{ end }}
+{{ range $ens.ByWeight }}{{ $ordered = $ordered | append . }}{{ end }}
+
+{{ $total := len $ordered }}
+{{ $prev := false }}
+{{ $next := false }}
+{{ $pos := -1 }}
+{{ range $i, $p := $ordered }}
+  {{ if eq $p.RelPermalink $.RelPermalink }}
+    {{ $pos = $i }}
+  {{ end }}
+{{ end }}
+
+{{ if ge $pos 0 }}
+  {{ if gt $pos 0 }}{{ $prev = index $ordered (sub $pos 1) }}{{ end }}
+  {{ if lt (add $pos 1) $total }}{{ $next = index $ordered (add $pos 1) }}{{ end }}
+
+  {{ if or $prev $next }}
+  <nav class="program-nav" aria-label="{{ i18n "program_navigation" | default "Programme navigation" }}">
+    {{ with $prev }}
+    <a class="program-nav-btn program-nav-prev" href="{{ .RelPermalink }}" rel="prev"
+       aria-label="{{ i18n "previous_program" | default "Previous programme" }}: {{ .Title }}">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i>
+      <span class="program-nav-text">
+        <span class="program-nav-label">{{ i18n "previous_program" | default "Previous programme" }}</span>
+        <span class="program-nav-title">{{ .Title }}</span>
+      </span>
+    </a>
+    {{ else }}
+    <span class="program-nav-btn is-disabled" aria-hidden="true">
+      <i class="fas fa-arrow-left"></i>
+    </span>
+    {{ end }}
+
+    <a class="program-nav-index" href="{{ $section.RelPermalink }}">
+      {{ i18n "all_programs" | default "All programmes" }}
+    </a>
+
+    {{ with $next }}
+    <a class="program-nav-btn program-nav-next" href="{{ .RelPermalink }}" rel="next"
+       aria-label="{{ i18n "next_program" | default "Next programme" }}: {{ .Title }}">
+      <span class="program-nav-text">
+        <span class="program-nav-label">{{ i18n "next_program" | default "Next programme" }}</span>
+        <span class="program-nav-title">{{ .Title }}</span>
+      </span>
+      <i class="fas fa-arrow-right" aria-hidden="true"></i>
+    </a>
+    {{ else }}
+    <span class="program-nav-btn is-disabled" aria-hidden="true">
+      <i class="fas fa-arrow-right"></i>
+    </span>
+    {{ end }}
+  </nav>
+  {{ end }}
+{{ end }}

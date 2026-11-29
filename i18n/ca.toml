@@ -43,3 +43,6 @@ epk_cta_text = "Accedeix a fotografies en alta resolució, biografies i requisit
 epk_cta_button = "Veure Dossier Electrònic (EPK)"
 download_full_program = "Descarregar Programa Complet"
 news_archive = "Notícies anteriors"
+previous_program = "Programa anterior"
+next_program = "Programa següent"
+program_navigation = "Navegació de programes"
