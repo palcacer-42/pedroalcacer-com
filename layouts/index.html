@@ -12,21 +12,107 @@
 {{ $newsData := .Site.Data.news }}
 {{ if $newsData }}
 {{ $latestNews := index $newsData 0 }}
-{{ if $latestNews }}
 {{ $currentLang := .Language.Lang }}
+{{ if $latestNews }}
 {{ $newsContent := index $latestNews.content $currentLang }}
 {{ if $newsContent }}
-<section class="news-window-section section-with-gradient">
+<section class="news-window-section section-with-gradient" aria-label="{{ i18n "latest_news" }}">
     <div class="news-window elegant-card">
         <div class="news-header">
-            <span class="news-icon">📢</span>
-            <h3 class="news-title">NEWS</h3>
+            <div class="news-header-left">
+                <span class="news-accent-dot" aria-hidden="true"></span>
+                <h2 class="news-title">{{ i18n "latest_news" }}</h2>
+            </div>
+            {{ if $latestNews.date }}
+            <time class="news-date" datetime="{{ $latestNews.date }}">{{ dateFormat "02 Jan 2006" $latestNews.date }}</time>
+            {{ end }}
         </div>
-        <div class="news-content">
-            {{ $newsContent | safeHTML }}
-        </div>
-        {{ if $latestNews.date }}
-        <div class="news-date">{{ dateFormat "02 Jan 2006" $latestNews.date }}</div>
+
+        <article class="news-featured{{ if $latestNews.image }} has-thumb{{ end }}">
+            {{ if $latestNews.image }}
+            <div class="news-thumb-wrap">
+                {{ if $latestNews.link }}<a href="{{ $latestNews.link }}" target="_blank" rel="noopener noreferrer" class="news-thumb-link">{{ end }}
+                <picture>
+                    {{ if $latestNews.image_webp }}<source srcset="{{ $latestNews.image_webp | relURL }}" type="image/webp">{{ end }}
+                    <img src="{{ $latestNews.image | relURL }}" alt="{{ $latestNews.image_alt | default $latestNews.title | default "News cover" }}" class="news-thumb" loading="eager">
+                </picture>
+                {{ if $latestNews.link }}</a>{{ end }}
+            </div>
+            {{ end }}
+
+            <div class="news-body">
+                {{ if $latestNews.eyebrow }}
+                <p class="news-eyebrow">{{ $latestNews.eyebrow }}</p>
+                {{ end }}
+                {{ if $latestNews.title }}
+                <h3 class="news-headline">
+                    {{ if $latestNews.link }}<a href="{{ $latestNews.link }}" target="_blank" rel="noopener noreferrer">{{ $latestNews.title }}</a>{{ else }}{{ $latestNews.title }}{{ end }}
+                </h3>
+                {{ end }}
+                <div class="news-content">
+                    {{ $newsContent | safeHTML }}
+                </div>
+                {{ if $latestNews.link }}
+                {{ $ctaText := i18n "learn_more" }}
+                {{ if $latestNews.cta }}
+                    {{ with index $latestNews.cta $currentLang }}{{ $ctaText = . }}{{ end }}
+                {{ end }}
+                <div class="news-cta-wrap">
+                    <a href="{{ $latestNews.link }}" target="_blank" rel="noopener noreferrer" class="news-cta">
+                        <span>{{ $ctaText }}</span>
+                        <span class="news-cta-arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+                {{ end }}
+            </div>
+        </article>
+
+        {{ $pastNews := after 1 $newsData }}
+        {{ if gt (len $pastNews) 0 }}
+        <details class="news-history">
+            <summary class="news-history-toggle">
+                <span class="news-history-label">{{ i18n "news_archive" }}</span>
+                <span class="news-history-count">{{ len $pastNews }}</span>
+                <svg class="news-history-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </summary>
+            <ol class="news-history-list">
+                {{ range $pastNews }}
+                {{ $itemContent := index .content $currentLang }}
+                {{ if $itemContent }}
+                <li class="news-history-item">
+                    <div class="news-history-meta">
+                        {{ if .date }}
+                        <time class="news-history-date" datetime="{{ .date }}">{{ dateFormat "02 Jan 2006" .date }}</time>
+                        {{ end }}
+                        {{ if .eyebrow }}
+                        <span class="news-history-eyebrow">{{ .eyebrow }}</span>
+                        {{ end }}
+                    </div>
+                    <div class="news-history-row{{ if .image }} has-mini-thumb{{ end }}">
+                        {{ if .image }}
+                        <div class="news-history-thumb">
+                            <img src="{{ .image | relURL }}" alt="{{ .image_alt | default .title | default "" }}" loading="lazy">
+                        </div>
+                        {{ end }}
+                        <div class="news-history-text">
+                            {{ if .title }}<div class="news-history-title">{{ .title }}</div>{{ end }}
+                            <p>{{ $itemContent | safeHTML }}</p>
+                            {{ if .link }}
+                            {{ $itemCta := i18n "learn_more" }}
+                            {{ if .cta }}
+                                {{ with index .cta $currentLang }}{{ $itemCta = . }}{{ end }}
+                            {{ end }}
+                            <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="news-history-link">{{ $itemCta }} <span aria-hidden="true">→</span></a>
+                            {{ end }}
+                        </div>
+                    </div>
+                </li>
+                {{ end }}
+                {{ end }}
+            </ol>
+        </details>
         {{ end }}
     </div>
 </section>
