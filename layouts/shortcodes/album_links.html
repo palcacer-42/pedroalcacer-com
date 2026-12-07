@@ -1,5 +1,5 @@
 {{ $id := .Get "id" | default "luis-milan" }}
-{{ $album := index .Site.Data.albums $id }}
+{{ $album := index hugo.Data.albums $id }}
 {{ if $album }}
 <div class="album-card">
   {{ with $album.cover }}

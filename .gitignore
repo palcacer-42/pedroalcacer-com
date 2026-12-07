@@ -28,3 +28,4 @@ removed_originals_for_deletion/
 __pycache__/
 *.pyc
 scripts/solo-pdfs/output/
+scripts/bteb-exchange-pdf/output/

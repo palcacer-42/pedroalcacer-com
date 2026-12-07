@@ -3,7 +3,7 @@ JSON-LD for concerts/events using data/concerts.json
 Emits upcoming events (up to 10) as schema.org Event objects.
 Date format in data: DD/MM/YYYY
 */}}
-{{ $events := site.Data.concerts }}
+{{ $events := hugo.Data.concerts }}
 {{ if not $events }}{{/* no data */}}{{ return }}{{ end }}
 {{ $now := now }}
 {{ $items := slice }}

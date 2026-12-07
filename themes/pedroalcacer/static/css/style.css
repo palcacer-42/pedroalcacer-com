@@ -3615,6 +3615,36 @@ textarea:focus-visible {
     margin-bottom: 0;
 }
 
+.post-body .pdf-editorial-sheet .pdf-sheet-prose h3,
+.pdf-sheet-prose h3 {
+    font-family: 'Georgia', 'Baskerville', 'Times New Roman', serif;
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #2d7196;
+    margin: 1.8rem 0 0.75rem 0;
+    letter-spacing: 0.01em;
+    text-align: left;
+}
+
+.pdf-sheet-prose blockquote {
+    margin: 1.2rem 0 1.4rem 0;
+    padding: 0.9rem 1.25rem;
+    border-left: 3px solid #2d7196;
+    background: #f4f6f8;
+    font-style: italic;
+    color: #25303a;
+}
+
+.pdf-sheet-prose a {
+    color: #2d7196;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.pdf-sheet-prose a:hover {
+    color: #1e5370;
+}
+
 .pdf-sheet-footer {
     margin-top: 2rem;
 }
