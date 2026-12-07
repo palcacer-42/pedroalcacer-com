@@ -9,7 +9,7 @@
 </section>
 
 <!-- NEWS Window -->
-{{ $newsData := hugo.Data.news }}
+{{ $newsData := .Site.Data.news }}
 {{ if $newsData }}
 {{ $latestNews := index $newsData 0 }}
 {{ $currentLang := .Language.Lang }}
@@ -139,7 +139,7 @@
 
             <div class="bc-calendar">
                 <h3 class="calendar-title">Concert Dates</h3>
-                {{ $events := hugo.Data.calendar_events }}
+                {{ $events := .Site.Data.calendar_events }}
                 {{ if $events }}
                 {{ $list := index $events 0 }}
                 {{ if gt (len $events) 0 }}
@@ -189,7 +189,7 @@
 </section>
 
 {{/* Italy highlight: only shows when there are upcoming concerts in Italy */}}
-{{ $upcoming := hugo.Data.concerts }}
+{{ $upcoming := site.Data.concerts }}
 {{ $now := now }}
 {{ $italyEvents := slice }}
 {{ range $upcoming }}

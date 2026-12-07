@@ -1,5 +1,5 @@
 {{/* Shortcode: render events from data/concerts.json */}}
-{{ $events := hugo.Data.concerts }}
+{{ $events := site.Data.concerts }}
 {{ if not $events }}
 <p>No concerts found.</p>
 {{ else }}

@@ -134,7 +134,7 @@
 
 {{/* Structured Data: MusicAlbum */}}
 {{ if .Params.album_id }}
-{{ $album := index hugo.Data.albums .Params.album_id }}
+{{ $album := index .Site.Data.albums .Params.album_id }}
 {{ if $album }}
 {{ $albumLinks := slice }}
 {{ range $album.links }}{{ $albumLinks = $albumLinks | append . }}{{ end }}
@@ -189,9 +189,9 @@
 <meta name="ICBM" content="52.5200,13.4050">
 
 {{/* Open Graph locale alternates for all site languages */}}
-{{ range hugo.Sites }}
-{{ if ne .Language.Lang $curLang }}
-<meta property="og:locale:alternate" content="{{ .Language.Lang }}">
+{{ range .Site.Languages }}
+{{ if ne .Lang $curLang }}
+<meta property="og:locale:alternate" content="{{ .Lang }}">
 {{ end }}
 {{ end }}
 
