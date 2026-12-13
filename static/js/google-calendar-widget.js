@@ -161,12 +161,25 @@
     return;
   }
   if (!apiKey) {
-    // No API key available — render the public Google Calendar embed iframe as a fallback.
-    // This requires the calendar to be public (no API usage).
+    // No API key available — render the public Google Calendar embed as a fallback.
+    // Agenda mode ("Terminübersicht") instead of the monthly grid: visitors must
+    // see at a glance what is coming up, without clicking through a month view.
+    const lang = (document.documentElement.lang || 'en').slice(0, 2);
     const wrap = document.createElement('div');
     wrap.className = 'calendar-embed';
-    const embedUrl = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(calendarId)}&ctz=Europe%2FBerlin`;
-    wrap.innerHTML = `<iframe src="${embedUrl}" style="border:0" width="100%" height="300" frameborder="0" scrolling="no"></iframe>`;
+    const embedParams = new URLSearchParams({
+      src: calendarId,
+      mode: 'AGENDA',
+      hl: lang,
+      ctz: 'Europe/Berlin',
+      showTitle: '0',
+      showPrint: '0',
+      showTabs: '0',
+      showCalendars: '0',
+      showTz: '0',
+      wkst: '2'
+    });
+    wrap.innerHTML = `<iframe title="Upcoming dates" src="https://calendar.google.com/calendar/embed?${embedParams.toString()}" style="border:0" width="100%" height="420" frameborder="0" scrolling="yes"></iframe>`;
     el.innerHTML = '';
     el.appendChild(wrap);
     return;

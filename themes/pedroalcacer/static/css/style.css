@@ -706,6 +706,14 @@ img {
     color: var(--primary-color);
 }
 
+.calendar-embed iframe {
+    width: 100%;
+    height: 420px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: #fff;
+}
+
 .gc-list-container {
     --gc-item-height: 64px;
     max-height: calc(var(--gc-item-height) * 6);

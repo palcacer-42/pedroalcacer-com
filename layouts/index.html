@@ -138,7 +138,7 @@
             </div>
 
             <div class="bc-calendar">
-                <h3 class="calendar-title">Concert Dates</h3>
+                <h3 class="calendar-title">{{ i18n "calendar_title" | default "Upcoming Dates" }}</h3>
                 {{ $events := .Site.Data.calendar_events }}
                 {{ if $events }}
                 {{ $list := index $events 0 }}
