@@ -9,6 +9,72 @@
     el.innerHTML = `<div class="${cls}">${msg}</div>`;
   }
 
+  // ── Date handling ────────────────────────────────────────────────────────
+  // All-day events arrive as YYYY-MM-DD. `new Date('YYYY-MM-DD')` parses that
+  // string as UTC midnight, which the browser then renders as 01:00 or 02:00 in
+  // Berlin — the fake time that used to show up next to all-day events. Build
+  // the date in local time instead and remember that the event is all-day.
+  function parseAllDay(s) {
+    const p = String(s).split('-').map(Number);
+    return new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+  }
+
+  // Accepts either a Google Calendar `start` object ({date} / {dateTime}) or a
+  // plain string (as returned by the serverless endpoint).
+  function parseStart(start) {
+    if (!start) return { date: null, allDay: false };
+    if (typeof start === 'string') {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(start)) return { date: parseAllDay(start), allDay: true };
+      return { date: new Date(start), allDay: false };
+    }
+    if (start.date) return { date: parseAllDay(start.date), allDay: true };
+    if (start.dateTime) return { date: new Date(start.dateTime), allDay: false };
+    return { date: null, allDay: false };
+  }
+
+  function dateLines(when, withYear) {
+    if (!when || !when.date) return { line1: '', line2: '' };
+    const opts = { weekday: 'short', month: 'short', day: 'numeric' };
+    if (withYear) opts.year = 'numeric';
+    return {
+      line1: new Intl.DateTimeFormat(undefined, opts).format(when.date),
+      // All-day events have no time: print nothing rather than a made-up hour.
+      line2: when.allDay
+        ? ''
+        : new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(when.date)
+    };
+  }
+
+  // ── Links ────────────────────────────────────────────────────────────────
+  // Prefer the event's own link (website / box office) found in the description.
+  // Never fall back to the generic Google Calendar htmlLink: it told the visitor
+  // nothing and made "More info" point at Google instead of the concert.
+  function eventUrl(ev) {
+    if (!ev) return '';
+    return (ev.description && findFirstUrl(ev.description)) || ev.url || '';
+  }
+
+  // Turn bare http(s)/www URLs inside plain text into real links.
+  function linkifyText(text) {
+    const re = /((?:https?:\/\/|www\.)[^\s<>"')]+)/gi;
+    let out = '';
+    let last = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      const raw = m[1];
+      let href = raw.replace(/[.,;:)\]}]+$/, '');
+      if (/^www\./i.test(href)) href = 'https://' + href;
+      out += escapeHtml(text.slice(last, m.index));
+      out += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(href)}</a>`;
+      last = m.index + raw.length;
+    }
+    return out + escapeHtml(text.slice(last));
+  }
+
+  function describe(ev) {
+    return ev.description ? linkifyText(ev.description).replace(/\n/g, '<br>') : '';
+  }
+
   // If a serverless endpoint is provided, use it (no API keys needed client-side)
   if (endpoint) {
     fetch(endpoint).then(resp => {
@@ -22,25 +88,24 @@
       const ul = document.createElement('ul');
       ul.className = 'gc-list';
       data.forEach(ev => {
-        const d = ev.start ? new Date(ev.start) : null;
+        const when = parseStart(ev.start);
+        const lines = dateLines(when, false);
         const li = document.createElement('li');
-        li.className = 'gc-item';
+        li.className = when.allDay ? 'gc-item gc-item-allday' : 'gc-item';
         const title = ev.title || 'Event';
         const locHtml = ev.location ? `<span class="gc-location">${escapeHtml(ev.location)}</span>` : '';
-        const dateLine1 = d ? new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' }).format(d) : '';
-        const dateLine2 = d ? new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(d) : '';
-        // If event description contains a URL, prefer it as link
-        const url = ev.url || (ev.description && findFirstUrl(ev.description));
+        // Prefer the concert's own link inside the description over Google Calendar
+        const url = eventUrl(ev);
         const titleContent = escapeHtml(title);
         const titleLinkHtml = url ? `<a class="gc-title-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${titleContent}</a>` : `<span class="gc-title-text">${titleContent}</span>`;
-        const desc = ev.description ? escapeHtml(ev.description).replace(/\n/g, '<br>') : '';
+        const desc = describe(ev);
         const detailsHtml = `
           <details>
             <summary>
               <div class="gc-summary-left">${titleLinkHtml}<span class="gc-expander" aria-hidden="true">▸</span>${locHtml}</div>
-              <div class="gc-summary-date"><span class="gc-date-line1">${escapeHtml(dateLine1)}</span><span class="gc-date-line2">${escapeHtml(dateLine2)}</span></div>
+              <div class="gc-summary-date"><span class="gc-date-line1">${escapeHtml(lines.line1)}</span>${lines.line2 ? `<span class="gc-date-line2">${escapeHtml(lines.line2)}</span>` : ''}</div>
             </summary>
-            <div class="gc-details">${desc}${url && !ev.url ? `<div class="gc-more"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">More info</a></div>` : ''}</div>
+            <div class="gc-details">${desc}${url ? `<div class="gc-more"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">More info</a></div>` : ''}</div>
           </details>`;
         li.innerHTML = detailsHtml;
         ul.appendChild(li);
@@ -128,9 +193,9 @@
 
     // Sort all by start time ascending (Oldest -> Newest)
     rawEvents.sort((a, b) => {
-      const da = new Date(a.start.dateTime || a.start.date);
-      const db = new Date(b.start.dateTime || b.start.date);
-      return da - db;
+      const da = parseStart(a.start).date;
+      const db = parseStart(b.start).date;
+      return (da || 0) - (db || 0);
     });
 
     const ul = document.createElement('ul');
@@ -141,11 +206,11 @@
     // We want a single list.
     // We will insert a visual "today/next" divider before the first future event.
     rawEvents.forEach(ev => {
-      const start = ev.start.dateTime || ev.start.date;
-      const d = new Date(start);
+      const when = parseStart(ev.start);
+      const d = when.date;
 
       // Check if we reached the first future event
-      if (!dividerInserted && d >= now) {
+      if (!dividerInserted && d && d >= now) {
         const liDivider = document.createElement('li');
         liDivider.className = 'gc-datum-line';
         liDivider.id = 'gc-today-marker';
@@ -155,29 +220,29 @@
       }
 
       const li = document.createElement('li');
-      li.className = 'gc-item';
+      li.className = when.allDay ? 'gc-item gc-item-allday' : 'gc-item';
       // Optional: add class for past/future styling if needed
-      if (d < now) {
+      if (d && d < now) {
         li.classList.add('gc-item-past');
       }
 
       const title = ev.summary || 'Event';
       const locHtml = ev.location ? `<span class="gc-location">${escapeHtml(ev.location)}</span>` : '';
-      const dateLine1 = d ? new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }).format(d) : '';
-      const dateLine2 = d ? new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(d) : '';
+      const lines = dateLines(when, true);
 
-      const url = ev.htmlLink || ev.url || '';
+      // Prefer the concert's own link (website / tickets) from the description
+      const url = eventUrl(ev);
       const titleContent = escapeHtml(title);
       const titleLinkHtml = url ? `<a class="gc-title-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${titleContent}</a>` : `<span class="gc-title-text">${titleContent}</span>`;
-      const desc = ev.description ? escapeHtml(ev.description).replace(/\n/g, '<br>') : '';
+      const desc = describe(ev);
 
       const detailsHtml = `
         <details>
           <summary>
             <div class="gc-summary-left">${titleLinkHtml}<span class="gc-expander" aria-hidden="true">▸</span>${locHtml}</div>
-            <div class="gc-summary-date"><span class="gc-date-line1">${escapeHtml(dateLine1)}</span><span class="gc-date-line2">${escapeHtml(dateLine2)}</span></div>
+            <div class="gc-summary-date"><span class="gc-date-line1">${escapeHtml(lines.line1)}</span>${lines.line2 ? `<span class="gc-date-line2">${escapeHtml(lines.line2)}</span>` : ''}</div>
           </summary>
-          <div class="gc-details">${desc}${url && !ev.url ? `<div class="gc-more"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">More info</a></div>` : ''}</div>
+          <div class="gc-details">${desc}${url ? `<div class="gc-more"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">More info</a></div>` : ''}</div>
         </details>`;
       li.innerHTML = detailsHtml;
       ul.appendChild(li);
@@ -279,11 +344,12 @@
   function showModal(ev) {
     closeModal();
     const title = escapeHtml(ev.title || 'Event');
-    const date = ev.start ? new Date(ev.start) : null;
-    const dateStr = date ? new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(date) : '';
+    const when = parseStart(ev.start);
+    const lines = dateLines(when, true);
+    const dateStr = lines.line2 ? `${lines.line1}, ${lines.line2}` : lines.line1;
     const location = ev.location ? escapeHtml(ev.location) : '';
-    const desc = ev.description ? escapeHtml(ev.description).replace(/\n/g, '<br>') : '';
-    const url = ev.url || (ev.description && findFirstUrl(ev.description)) || '';
+    const desc = describe(ev);
+    const url = eventUrl(ev) || '';
 
     const overlay = document.createElement('div');
     overlay.className = 'gc-modal-overlay';
