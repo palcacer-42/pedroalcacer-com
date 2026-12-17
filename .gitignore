@@ -29,3 +29,4 @@ __pycache__/
 *.pyc
 scripts/solo-pdfs/output/
 scripts/bteb-exchange-pdf/output/
+scripts/don-quixote-pdf/output/
